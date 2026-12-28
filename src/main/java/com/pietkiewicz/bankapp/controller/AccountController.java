@@ -1,17 +1,17 @@
 package com.pietkiewicz.bankapp.controller;
 
 import com.pietkiewicz.bankapp.dto.AccountResponseDTO;
-import com.pietkiewicz.bankapp.entity.Account;
 import com.pietkiewicz.bankapp.service.AccountService;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
-@RequestMapping("/accounts")
+@RequestMapping("/api/accounts")
 public class AccountController {
 
     private final AccountService accountService;
@@ -20,21 +20,16 @@ public class AccountController {
         this.accountService = accountService;
     }
 
-    private AccountResponseDTO map(Account account) {
-        return AccountResponseDTO.builder()
-                .id(account.getId())
-                .ownerName(account.getOwnerName())
-                .balance(account.getBalance())
-                .build();
-    }
+
 
     @GetMapping
-    public ResponseEntity<Page<AccountResponseDTO>> getAll(Pageable pageable) {
+    public ResponseEntity<List<AccountResponseDTO>> getAll() {
+        return ResponseEntity.ok(accountService.findAll());
+    }
 
-        Page<AccountResponseDTO> result = accountService
-                .getAllAccounts(pageable)
-                .map(this::map);
 
-        return ResponseEntity.ok(result);
+    @GetMapping("/{id}")
+    public ResponseEntity<AccountResponseDTO> findById(@PathVariable Long id) {
+        return ResponseEntity.ok(accountService.findById(id));
     }
 }
