@@ -23,7 +23,5 @@ public class Account {
 
     private BigDecimal balance;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
-    private User user;
+
 }
