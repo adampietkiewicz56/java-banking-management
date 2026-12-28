@@ -10,6 +10,6 @@ import java.math.BigDecimal;
 public class AccountResponseDTO {
 
     private Long id;
-    private String accountNumber;
+    private String ownerName;
     private BigDecimal balance;
 }

@@ -23,7 +23,7 @@ public class AccountController {
     private AccountResponseDTO map(Account account) {
         return AccountResponseDTO.builder()
                 .id(account.getId())
-                .accountNumber(account.getAccountNumber())
+                .ownerName(account.getOwnerName())
                 .balance(account.getBalance())
                 .build();
     }
