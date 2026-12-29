@@ -1,6 +1,8 @@
 package com.pietkiewicz.bankapp.service;
 
 import com.pietkiewicz.bankapp.dto.AccountResponseDTO;
+import com.pietkiewicz.bankapp.dto.CreateAccountRequestDTO;
+import com.pietkiewicz.bankapp.dto.UpdateAccountRequestDTO;
 import com.pietkiewicz.bankapp.entity.Account;
 import com.pietkiewicz.bankapp.repository.AccountRepository;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,6 +36,42 @@ public class AccountService {
     private Account getAccount(Long id) {
         return accountRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Account not found"));
+    }
+
+    @Transactional
+    public AccountResponseDTO create(CreateAccountRequestDTO request) {
+
+
+        Account account = new Account();
+
+        account.setOwnerName(request.ownerName());
+        account.setBalance(request.balance());
+        account.setStatus(request.status());
+
+        Account saved = accountRepository.save(account);
+
+        return AccountResponseDTO.from(saved);
+    }
+
+    @Transactional
+    public AccountResponseDTO update(Long id, UpdateAccountRequestDTO request) {
+
+        Account account = getAccount(id);
+
+        account.setOwnerName(request.ownerName());
+        account.setBalance(request.balance());
+        account.setStatus(request.status());
+
+        Account saved = accountRepository.save(account);
+
+
+        return AccountResponseDTO.from(saved);
+    }
+
+    @Transactional
+    public void delete(Long id) {
+        Account account = getAccount(id);
+        accountRepository.delete(account);
     }
 
 
